@@ -114,12 +114,16 @@
             padding-bottom: 4px;
         }
 
+        /* Fixed icon column so every row's icon and text start at the same x, whatever follows it. */
         .contact-item .icon {
-            font-weight: 700;
+            flex: 0 0 30px;
             width: 30px;
+            height: 20px;
+            font-weight: 700;
             font-size: 15px;
-            display: inline-block;
-            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             margin-right: 15px;
         }
 
@@ -357,13 +361,72 @@
         .link {
             text-decoration: underline !important;
         }
+
+        .with-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .with-icon svg,
+        .contact-item .icon svg {
+            color: var(--primary-text);
+            display: inline-flex;
+            vertical-align: middle;
+        }
+
+        /*
+         * Print (A4): keep the on-screen design. The 900px layout is scaled to the A4 width instead of
+         * reflowing, backgrounds (side bar, heading rules) are kept, and it fits within two pages.
+         */
+        @page {
+            size: A4;
+            margin: 12mm 0;
+        }
+
+        /* The first page keeps the design's own top spacing and the side bar at the edge. */
+        @page :first {
+            margin-top: 0;
+        }
+
+        @media print {
+            html,
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            body {
+                display: block;
+                padding: 0;
+            }
+
+            .resume-container {
+                width: 900px;
+                max-width: none;
+                margin: 0;
+                box-shadow: none;
+                zoom: 0.882; /* 210mm (794px) / 900px */
+            }
+
+            .job-entry,
+            .project-entry,
+            .edu-entry,
+            .skills-category {
+                break-inside: avoid;
+            }
+
+            a {
+                color: inherit;
+            }
+        }
     </style>
 </head>
 
 <body>
 
     <div class="resume-container">
-        <img class="qr" src="./qrcode.png" alt="QR Code"
+        <img class="qr" src="./qrcode.svg" alt="QR code to download this resume"
             style="width: 120px; height: 120px; position: absolute; bottom: 0px; right: 0px;">
         <header>
             <div class="name-section">
@@ -372,28 +435,29 @@
             </div>
             <div class="contact-info">
                 <div class="contact-item">
-                    <span class="icon">M</span>
-                    <div class="space-20">
-                        <span>
-                            <a href="tel:+14847740302">+1 (484) 774-0302</a>
-                        </span>
-                        <span>
-                            <a href="tel:+918668692038">+91 (866) 869-2038</a>
-                        </span>
-                    </div>
+                    <span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" role="img"
+                            aria-label="Phone"><path fill="currentColor" d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg></span>
+                    <span><a href="tel:+14847740302">+1 (484) 774-0302</a></span>
                 </div>
                 <div class="contact-item">
-                    <span class="icon">W</span>
+                    <span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" role="img"
+                            aria-label="WhatsApp"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+                    <span><a href="https://wa.me/918668692038" target="_blank" rel="noopener">+91 (866) 869-2038</a></span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" role="img"
+                            aria-label="Website"><path fill="currentColor" d="M16.36,14C16.44,13.34 16.5,12.68 16.5,12C16.5,11.32 16.44,10.66 16.36,10H19.74C19.9,10.64 20,11.31 20,12C20,12.69 19.9,13.36 19.74,14M14.59,19.56C15.19,18.45 15.65,17.25 15.97,16H18.92C17.96,17.65 16.43,18.93 14.59,19.56M14.34,14H9.66C9.56,13.34 9.5,12.68 9.5,12C9.5,11.32 9.56,10.65 9.66,10H14.34C14.43,10.65 14.5,11.32 14.5,12C14.5,12.68 14.43,13.34 14.34,14M12,19.96C11.17,18.76 10.5,17.43 10.09,16H13.91C13.5,17.43 12.83,18.76 12,19.96M8,8H5.08C6.03,6.34 7.57,5.06 9.4,4.44C8.8,5.55 8.35,6.75 8,8M5.08,16H8C8.35,17.25 8.8,18.45 9.4,19.56C7.57,18.93 6.03,17.65 5.08,16M4.26,14C4.1,13.36 4,12.69 4,12C4,11.31 4.1,10.64 4.26,10H7.64C7.56,10.66 7.5,11.32 7.5,12C7.5,12.68 7.56,13.34 7.64,14M12,4.03C12.83,5.23 13.5,6.57 13.91,8H10.09C10.5,6.57 11.17,5.23 12,4.03M18.92,8H15.97C15.65,6.75 15.19,5.55 14.59,4.44C16.43,5.07 17.96,6.34 18.92,8M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg></span>
                     <div class="space-20">
-                        <span><a href="https://phoenixsaket.github.io/resume" class="link">Portfolio 1</a></span>
-                        <span><a href="https://phoenixsaket.github.io/portfolio" class="link">Portfolio 2</a></span>
+                        <span><a href="https://phoenixsaket.github.io/resume" class="link">Portfolio</a></span>
                     </div>
                 </div>
                 <div class="contact-item">
                     <span class="icon">In</span>
                     <div class="space-20">
                         <span><a class="link" href="https://linkedin.com/in/developer-saket-verma">LinkedIn</a></span>
-                        <span><a class="link" href="https://github.com/phoenixSaket">GitHub</a></span>
+                        <span class="with-icon"><svg viewBox="0 0 24 24" width="13" height="13" role="img"
+                                aria-label="GitHub"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><a class="link"
+                                href="https://github.com/phoenixSaket">GitHub</a></span>
                     </div>
                 </div>
                 <div class="contact-item">
@@ -401,7 +465,8 @@
                     <span><a href="mailto:develope.saket@gmail.com">develope.saket@gmail.com</a></span>
                 </div>
                 <div class="contact-item">
-                    <span class="icon">📍</span>
+                    <span class="icon"><svg viewBox="0 0 24 24" width="15" height="15" aria-label="Location"
+                            role="img"><path fill="currentColor" d="M21,3L3,10.53V11.5L9.84,14.16L12.5,21H13.46L21,3Z"/></svg></span>
                     <span>Philadelphia, PA, US</span>
                 </div>
             </div>
@@ -416,7 +481,8 @@
                     delivery and analytical excellence. Expert in architecting scalable
                     systems and leading cross-functional teams to solve complex technical challenges. Consistently
                     recognized as a critical team resource for driving technical strategy and delivering
-                    high-performance solutions in healthcare sector.
+                    high-performance solutions in healthcare sector. I build with local and hosted LLMs, including
+                    on-device speech, retrieval and agents that test apps.
                 </div>
 
                 <h2 class="section-title left">WORK EXPERIENCE</h2>
@@ -483,27 +549,33 @@
 
                 <h2 class="section-title left">PROJECTS</h2>
                 <div class="project-entry">
-                    <strong>Analyzer (Advanced Ratings and Reviews Dashboard):</strong> Full stack PWA for comparative
-                    analysis of apps from
-                    Play/App Store.<br> <span class="tech">Angular, NodeJS, SQL</span>
+                    <strong>Mac Companion:</strong> Control a Mac from an Android tablet over Tailscale: live screen,
+                    trackpad, keyboard and audio. <span class="tech">Swift, Kotlin, Jetpack Compose</span>
                 </div>
                 <div class="project-entry">
-                    <strong>Mobile Plugin Integrations (Forgerock, Medallia & Apple Wallet):</strong> Architected
-                    multifactor
-                    authentication
-                    workflows using Forgerock, Medallia for customer feedback and app ratings improvement for apps,
-                    synced dynamic ID cards to
-                    Apple Wallet.<br> <span class="tech">React Native, Capacitor,
-                        Angular, Java, Kotlin, Swift</span>
+                    <strong>Receipter:</strong> Scans receipts on-device and splits bills among friends, on web and
+                    Android. <span class="tech">React, Expo, ML Kit, Supabase</span>
                 </div>
                 <div class="project-entry">
-                    <strong>Bill Printer Standalone App:</strong> A Point-of-Sale standalone app to print bills with
-                    custom UI, inventory, and customer management.<br> <span class="tech">Angular, SQLite</span>
+                    <strong>Digital Twin:</strong> A talking AI twin with a cloned voice and lip-synced avatar, run on a
+                    local model. <span class="tech">React, Three.js, Node.js, FastAPI, Ollama</span>
                 </div>
                 <div class="project-entry">
-                    <strong>Custom ERP Standalone App:</strong> A custom Point-of-Sale standalone app to print bills
-                    with
-                    custom UI, inventory, and customer management.<br> <span class="tech">Angular, SQLite</span>
+                    <strong>QA Agent &amp; TokenMeter:</strong> An LLM agent that tests Android apps; a macOS app
+                    tracking Claude Code tokens. <span class="tech">Angular, Node.js, Ollama, Swift</span>
+                </div>
+                <div class="project-entry">
+                    <strong>Bill Printer:</strong> Offline billing and invoice printing for small shops on Windows, macOS
+                    and Linux. <span class="tech">Electron, Angular, SQLite</span>
+                </div>
+                <div class="project-entry">
+                    <strong>Forgerock, Medallia &amp; Apple Wallet Integrations:</strong> MFA, in-app feedback and
+                    dynamic ID cards in Apple Wallet.
+                    <span class="tech">React Native, Capacitor, Angular, Java, Kotlin, Swift</span>
+                </div>
+                <div class="project-entry">
+                    <strong>Analyzer:</strong> Full stack PWA comparing Play/App Store apps by ratings and reviews.
+                    <span class="tech">Angular, NodeJS, SQL</span>
                 </div>
             </div>
 
@@ -531,11 +603,13 @@
                 <div class="skills-category">
                     <div class="skills-category-title">Technical</div>
                     <ul class="skills-list">
-                        <li>Angular (Expert)</li>
-                        <li>React, React Native, Ionic</li>
-                        <li>Node.js, Express.js, Java</li>
-                        <li>Elasticsearch, Dynatrace</li>
-                        <li>SQL, SQLite, MySQL</li>
+                        <li>Angular (Expert), React, Three.js</li>
+                        <li>React Native, Expo, Ionic, Capacitor</li>
+                        <li>Swift, Kotlin, Python, Node.js, Express</li>
+                        <li>SQL, SQLite, PostgreSQL, Supabase</li>
+                        <li>Ollama, Gemini API, Claude Code, ML Kit</li>
+                        <li>HealthKit, Apple Wallet, Electron</li>
+                        <li>GitHub Actions, Tailscale, Dynatrace</li>
                     </ul>
                 </div>
 
